@@ -2,7 +2,7 @@ id = "karnull.herdr-index"
 name = "herdr-index"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
-description = "Keeps renamed tabs numbered by position, as tmux windows are"
+description = "Keeps workspaces and renamed tabs numbered by position, as tmux sessions and windows are"
 platforms = ["linux", "macos"]
 
 [[startup]]
@@ -35,4 +35,24 @@ command = ["sh", "renumber.sh"]
 
 [[events]]
 on = "tab.renamed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.created"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.closed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.renamed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.moved"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.reordered"
 command = ["sh", "renumber.sh"]
