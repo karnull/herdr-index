@@ -1,1 +1,52 @@
-# Project
+# herdr-index
+
+A [herdr](https://herdr.dev) plugin that numbers workspaces and tabs by their
+position, the way tmux numbers sessions and windows.
+
+```
+1 api   2 web   3 dotfiles          workspaces
+1   2 logs   3 server               tabs in the current workspace
+```
+
+* every workspace's name starts with its place in the list
+* a tab you have named starts with its place in its workspace; unnamed tabs
+  already show their number, and are left alone
+* the numbers follow as workspaces and tabs open, close, move and get renamed,
+  including when a tab or workspace goes because its last pane closed or its
+  shell exited
+* a number typed into a rename is replaced with the right one
+
+Pair it with herdr's number keys to jump straight to what you see:
+
+```toml
+[keys]
+switch_workspace = "prefix+1..9"
+switch_tab = "alt+1..9"
+```
+
+## Install
+
+Needs herdr 0.9.5 or later, `sh` and `awk`, on Linux or macOS.
+
+```bash
+herdr plugin install karnull/herdr-index
+```
+
+or, from a local checkout:
+
+```bash
+herdr plugin link /path/to/herdr-index
+```
+
+Plugins run where the panes live, so on a machine you reach with
+`herdr machine add`, install it on that machine.
+
+## How it works
+
+herdr runs `renumber.sh` on startup and on every workspace, tab and pane event
+that can change the order. Each run lists the workspaces or tabs once, works
+out which labels are out of date with `awk`, and renames only those. A run
+where nothing has changed costs one `herdr` list call.
+
+Renaming a workspace that follows its folder's name fixes that name in place,
+so it no longer changes when the folder does.

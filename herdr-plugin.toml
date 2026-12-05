@@ -1,0 +1,58 @@
+id = "karnull.herdr-index"
+name = "herdr-index"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Keeps workspaces and renamed tabs numbered by position, as tmux sessions and windows are"
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.created"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.closed"
+command = ["sh", "renumber.sh"]
+
+# closing, exiting or moving out a tab's last pane removes the tab without a tab.closed
+[[events]]
+on = "pane.closed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "pane.exited"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "pane.moved"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.moved"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "tab.renamed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.created"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.closed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.renamed"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.moved"
+command = ["sh", "renumber.sh"]
+
+[[events]]
+on = "workspace.reordered"
+command = ["sh", "renumber.sh"]
