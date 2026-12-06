@@ -24,6 +24,27 @@ switch_workspace = "prefix+1..9"
 switch_tab = "alt+1..9"
 ```
 
+herdr's own rename boxes start filled with the old name. The plugin's start
+empty; bind them in place of herdr's:
+
+```toml
+[keys]
+rename_tab = ""
+rename_workspace = ""
+
+[[keys.command]]
+key = "prefix+r"
+type = "plugin_action"
+command = "karnull.herdr-index.rename-tab"
+
+[[keys.command]]
+key = "prefix+shift+r"
+type = "plugin_action"
+command = "karnull.herdr-index.rename-workspace"
+```
+
+Enter on an empty name, or ctrl+c, leaves the name as it was.
+
 ## Install
 
 Needs herdr 0.9.5 or later, `sh` and `awk`, on Linux or macOS.
