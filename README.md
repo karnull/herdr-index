@@ -28,15 +28,17 @@ switch_tab = "alt+1..9"
 
 Needs herdr 0.9.5 or later, `sh` and `awk`, on Linux or macOS.
 
-```bash
-herdr plugin install karnull/herdr-index
-```
-
-or, from a local checkout:
+Clone it, then link the checkout:
 
 ```bash
-herdr plugin link /path/to/herdr-index
+git clone https://github.com/karnull/herdr-index.git ~/.local/share/herdr-index
+herdr plugin link ~/.local/share/herdr-index
 ```
+
+`herdr plugin install` can't fetch this repository, which uses SHA-256 object
+IDs, so it is linked from a clone instead. Update it with `git pull` in the
+checkout: a new script runs from the next event, and herdr reads a changed
+manifest when its server next starts.
 
 Plugins run where the panes live, so on a machine you reach with
 `herdr machine add`, install it on that machine.
