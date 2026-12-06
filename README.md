@@ -58,8 +58,8 @@ herdr plugin link ~/.local/share/herdr-index
 
 `herdr plugin install` can't fetch this repository, which uses SHA-256 object
 IDs, so it is linked from a clone instead. Update it with `git pull` in the
-checkout: a new script runs from the next event, and herdr reads a changed
-manifest when its server next starts.
+checkout; herdr reads the new manifest and scripts the next time it runs them,
+with no relinking or restart.
 
 Plugins run where the panes live, so on a machine you reach with
 `herdr machine add`, install it on that machine.
