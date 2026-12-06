@@ -79,3 +79,14 @@ where nothing has changed costs one `herdr` list call.
 
 Renaming a workspace that follows its folder's name fixes that name in place,
 so it no longer changes when the folder does.
+
+## Alternatives
+
+If you'd rather keep your workspace names untouched, have a look at
+[herdr-numbered-workspaces](https://github.com/abrose/herdr-numbered-workspaces).
+It puts each workspace's number in a column of the sidebar instead of in its
+name, which means adding a row token to your sidebar config.
+
+This plugin writes the number into the name itself, so it shows wherever the
+name does, and it numbers named tabs too, which herdr gives no way to annotate
+otherwise.
