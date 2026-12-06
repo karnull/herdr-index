@@ -111,3 +111,18 @@ in that tab are renumbered on the next event that does.
 
 Renaming a workspace that follows its folder's name fixes that name in place,
 so it no longer changes when the folder does.
+
+## Alternatives
+
+[herdr-numbered-workspaces](https://github.com/abrose/herdr-numbered-workspaces)
+numbers workspaces too. herdr-index does more:
+
+* the number goes into the name itself, so it shows wherever the name does,
+  with nothing to configure
+* named tabs and agents are numbered as well
+* rename boxes start empty
+
+[herdr-convo-index](https://github.com/dzwduan/herdr-convo-index) indexes the
+turns inside one agent conversation. herdr-index works a level up, numbering the
+workspaces, tabs and agents you switch between, and runs on plain `sh` and
+`awk` with nothing else to install.
