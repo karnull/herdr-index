@@ -57,7 +57,13 @@ command = ["sh", "renumber.sh"]
 on = "workspace.reordered"
 command = ["sh", "renumber.sh"]
 
-# bind a key to karnull.herdr-index.rename-tab or rename-workspace to rename from an empty name
+# bind a key to karnull.herdr-index.rename-pane, rename-tab or rename-workspace to rename from an empty name
+[[actions]]
+id = "rename-pane"
+title = "Rename pane"
+contexts = ["workspace"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin karnull.herdr-index --entrypoint rename-pane"]
+
 [[actions]]
 id = "rename-tab"
 title = "Rename tab"
@@ -69,6 +75,14 @@ id = "rename-workspace"
 title = "Rename workspace"
 contexts = ["workspace"]
 command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin karnull.herdr-index --entrypoint rename-workspace"]
+
+[[panes]]
+id = "rename-pane"
+title = "Rename pane"
+placement = "popup"
+width = 40
+height = 3
+command = ["sh", "rename.sh", "pane"]
 
 [[panes]]
 id = "rename-tab"

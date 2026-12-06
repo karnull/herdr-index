@@ -25,20 +25,26 @@ switch_tab = "alt+1..9"
 ```
 
 herdr's own rename boxes start filled with the old name. The plugin's start
-empty; bind them in place of herdr's:
+empty, for panes, tabs and workspaces; bind them in place of herdr's:
 
 ```toml
 [keys]
+rename_pane = ""
 rename_tab = ""
 rename_workspace = ""
 
 [[keys.command]]
 key = "prefix+r"
 type = "plugin_action"
-command = "karnull.herdr-index.rename-tab"
+command = "karnull.herdr-index.rename-pane"
 
 [[keys.command]]
 key = "prefix+shift+r"
+type = "plugin_action"
+command = "karnull.herdr-index.rename-tab"
+
+[[keys.command]]
+key = "prefix+alt+r"
 type = "plugin_action"
 command = "karnull.herdr-index.rename-workspace"
 ```
