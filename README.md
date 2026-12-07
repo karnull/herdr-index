@@ -1,7 +1,7 @@
 # herdr-index
 
-A [herdr](https://herdr.dev) plugin that numbers workspaces and tabs by their
-position, the way tmux numbers sessions and windows.
+A [herdr](https://herdr.dev) plugin that numbers workspaces, tabs and agents by
+their position, the way tmux numbers sessions and windows.
 
 ```
 1 api   2 web   3 dotfiles          workspaces
@@ -23,6 +23,32 @@ Pair it with herdr's number keys to jump straight to what you see:
 switch_workspace = "prefix+1..9"
 switch_tab = "alt+1..9"
 ```
+
+Agents are numbered too, in the order herdr's own agent keys count them. The
+plugin reports the numbers as tokens on each agent's pane, for the agent list in
+the sidebar to show in place of the workspace and tab numbers:
+
+```
+3 api · logs
+claude
+```
+
+* `$agent_index` is the agent's number
+* `$agent_workspace` is the agent's number and its workspace's name
+* `$agent_tab` is its tab's name, left out for an unnamed tab or a workspace
+  with only one tab, as herdr's own `tab` is
+
+```toml
+[keys]
+focus_agent = "prefix+shift+1..9"
+
+[ui.sidebar.agents]
+rows = [["state_icon", "$agent_workspace", "$agent_tab"], ["agent"]]
+```
+
+The numbers follow the sidebar's default `agent_panel_sort = "spaces"`. With
+`"priority"` the agent keys count in a different order, and the numbers shown
+will not match them.
 
 herdr's own rename boxes start filled with the old name. The plugin's start
 empty, for panes, tabs and workspaces; bind them in place of herdr's:
@@ -72,10 +98,16 @@ Plugins run where the panes live, so on a machine you reach with
 
 ## How it works
 
-herdr runs `renumber.sh` on startup and on every workspace, tab and pane event
-that can change the order. Each run lists the workspaces or tabs once, works
-out which labels are out of date with `awk`, and renames only those. A run
-where nothing has changed costs one `herdr` list call.
+herdr runs `renumber.sh` on startup and on every workspace, tab, pane and agent
+event that can change the order. Each run lists the workspaces or tabs once,
+works out which labels are out of date with `awk`, and renames only those. It
+then lists the agents and, if there are any, the workspaces and tabs again, and
+reports tokens only for the agents whose numbers or names are out of date. A tab
+or workspace event where nothing has changed costs two `herdr` list calls without
+agents, and four with them.
+
+Swapping two panes within a tab sends no event a plugin can follow, so agents
+in that tab are renumbered on the next event that does.
 
 Renaming a workspace that follows its folder's name fixes that name in place,
 so it no longer changes when the folder does.

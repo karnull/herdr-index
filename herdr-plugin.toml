@@ -2,7 +2,7 @@ id = "karnull.herdr-index"
 name = "herdr-index"
 version = "0.1.0"
 min_herdr_version = "0.9.5"
-description = "Keeps workspaces and renamed tabs numbered by position, as tmux sessions and windows are"
+description = "Keeps workspaces, renamed tabs and agents numbered by position, as tmux sessions and windows are"
 platforms = ["linux", "macos"]
 
 [[startup]]
@@ -27,6 +27,11 @@ command = ["sh", "renumber.sh"]
 
 [[events]]
 on = "pane.moved"
+command = ["sh", "renumber.sh"]
+
+# an agent starting or leaving a pane changes the agent numbers after it
+[[events]]
+on = "pane.agent_detected"
 command = ["sh", "renumber.sh"]
 
 [[events]]
