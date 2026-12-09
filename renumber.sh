@@ -41,13 +41,14 @@ stale() {
         {
             for (i = 1; i <= length($0); i++) {
                 c = substr($0, i, 1)
-                if (c == "{" && key == "tokens") {
-                    in_tokens = 1
+                # a worktree workspace carries its checkout as a nested object, read past like tokens
+                if (c == "{" && (key == "tokens" || key == "worktree")) {
+                    nested = key
                 } else if (c == "{") {
                     tab = ws = pane = ""
                     split("", token)
-                } else if (c == "}" && in_tokens) {
-                    in_tokens = 0
+                } else if (c == "}" && nested != "") {
+                    nested = ""
                 } else if (c == "}") {
                     record()
                     tab = ws = pane = ""
@@ -58,7 +59,8 @@ stale() {
                         str = str c
                     }
                     if (substr($0, i + 1, 1) == ":") key = str
-                    else if (in_tokens) token[key] = str
+                    else if (nested == "tokens") token[key] = str
+                    else if (nested != "") continue
                     else if (key == "tab_id") tab = str
                     else if (key == "workspace_id") ws = str
                     else if (key == "pane_id") pane = str
