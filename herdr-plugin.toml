@@ -62,6 +62,11 @@ command = ["sh", "renumber.sh"]
 on = "workspace.reordered"
 command = ["sh", "renumber.sh"]
 
+# a collapsed worktree group still shows its focused workspace, so focus moves the numbers
+[[events]]
+on = "workspace.focused"
+command = ["sh", "renumber.sh"]
+
 # bind a key to karnull.herdr-index.rename-pane, rename-tab or rename-workspace to rename from an empty name
 [[actions]]
 id = "rename-pane"
