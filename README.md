@@ -8,7 +8,9 @@ their position, the way tmux numbers sessions and windows.
 1   2 logs   3 server               tabs in the current workspace
 ```
 
-* every workspace's name starts with its place in the list
+* every workspace's name starts with its place in the sidebar, worktrees
+  included where the sidebar groups them under their repository; a worktree
+  hidden in a collapsed group goes without a number until it shows again
 * a tab you have named starts with its place in its workspace; unnamed tabs
   already show their number, and are left alone
 * the numbers follow as workspaces and tabs open, close, move and get renamed,
@@ -107,6 +109,11 @@ then lists the agents and, if there are any, the workspaces and tabs again, and
 reports tokens only for the agents whose numbers or names are out of date. A tab
 or workspace event where nothing has changed costs two `herdr` list calls without
 agents, and four with them.
+
+herdr keeps whether a worktree group is collapsed in its client's state file,
+not its API, so the plugin reads it from there. Collapsing or expanding a group
+sends no event, so the workspace numbers below it catch up on the next one, such
+as switching workspace.
 
 Swapping two panes within a tab sends no event a plugin can follow, so agents
 in that tab are renumbered on the next event that does.
