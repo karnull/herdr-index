@@ -16,6 +16,8 @@ their position, the way tmux numbers sessions and windows.
   shell exited
 * a number typed into a rename is replaced with the right one
 
+![herdr with numbered workspaces, tabs and agents](.media/screenshot.png)
+
 Pair it with herdr's number keys to jump straight to what you see:
 
 ```toml
